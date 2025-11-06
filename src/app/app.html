@@ -1,0 +1,17 @@
+<h1>
+  <app-progress-bar [progress]="counterProgress"></app-progress-bar>
+  <app-countdown #countdown [init]="totalCountdown"(onDecrease)="updateProgress($event)" 
+  (onComplete)="countdownFinished()"> </app-countdown>
+
+  <!-- Ejemplo independiente de interacción entre input-prueba y boton-prueba -->
+  <div style="margin-top: 32px;">
+    <input-prueba (valueChange)="pruebaTexto = $event"></input-prueba>
+    <boton-prueba [label]="pruebaTexto"></boton-prueba>
+  </div>
+
+  <div class="initInput">
+    <label for="totalCountdown">Inicia en:</label>
+    <custom-input (valueChange)="totalCountdown = $event ? +$event : 0"></custom-input>
+  </div>
+  <custom-button [label]="'Reiniciar Conteo'" (click)="countdown.startCountdown(); counterProgress=0"></custom-button>
+</h1>

@@ -1,0 +1,14 @@
+:host{
+    display: block;
+    height: 20px;
+    width: 300px;
+    margin: 8px;
+    border: 1px solid #000;
+    background-color: #f3f3f3;
+    div{
+        background-color: #000;
+        height: 100%;
+        width: 10%;
+    }
+
+}
